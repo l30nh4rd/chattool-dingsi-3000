@@ -6,8 +6,10 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
-import at.ac.hcw.Message;
 import com.google.gson.*;
+import java.util.UUID;
+import java.util.ArrayList;
+import java.util.List;
 
 public class App extends Application {
     public static final String TITLE = "chattoo-dingsi-3000";
@@ -20,12 +22,29 @@ public class App extends Application {
         stage.show();
 
 
-        // <Leo Test Code>
-        Message msg = new Message();
-        Gson gson = new Gson();
 
+
+
+
+
+        // <Leo Test Code>
+
+        // Attachments for the message
+        List<Attachment> attachments = new ArrayList<>();
+        attachments.add(new Attachment(UUID.randomUUID(), "testfile.txt", 200));
+
+        // Create a message
+        Message msg = new Message("Leo", "Hello from Leo", attachments);
+
+        // Convert the message to a JSON string
+        Gson gson = new Gson();
         String json = gson.toJson(msg);
-        System.out.print(json);
+
+        System.out.println(json);
+
+
+        Message restored = gson.fromJson(json, Message.class);
+        System.out.println(restored.getText());
         // </ Leo Test Code>
 
     }

@@ -1,7 +1,7 @@
 package at.ac.hcw;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 import java.time.Instant;
 
 public class Message {
@@ -17,12 +17,34 @@ public class Message {
     ) {
         this.timestamp = Instant.now().toEpochMilli();
         this.sender = sender;
-        if (messageText != "") {
-            this.messageText = messageText;
-        } else {
+
+        if (messageText == "") {
             this.messageText = null;
+        } else {
+            this.messageText = messageText;
         }
-        // work in progress
+        
+        if (attachments == null) {
+            this.attachments = new ArrayList<>();
+        } else {
+            this.attachments = new ArrayList<>(attachments);
+        }
+    }
+
+    public long getTimestamp() {
+        return this.timestamp;
+    }
+
+    public String getSender() {
+        return this.sender;
+    }
+
+    public String getText() {
+        return this.messageText;
+    }
+
+    public List<Attachment> getAttachments() {
+        return this.attachments;
     }
 }
 
