@@ -22,6 +22,8 @@ public class App extends Application {
 
         //test code elias
         Server server = new Server(3000);
-        server.start();
+        Thread serverThread = new Thread(server::start);
+        serverThread.setDaemon(true);
+        serverThread.start();
     }
 }
