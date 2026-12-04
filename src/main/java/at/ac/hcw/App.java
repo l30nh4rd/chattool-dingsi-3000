@@ -15,5 +15,13 @@ public class App extends Application {
         stage.setTitle(TITLE);
         stage.setScene(new Scene(root, 640, 480));
         stage.show();
+        
+
+
+
+
+        //test code elias
+        Server server = new Server(3000);
+        server.start();
     }
 }
