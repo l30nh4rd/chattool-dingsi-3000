@@ -16,12 +16,14 @@ public class App extends Application {
         stage.setScene(new Scene(root, 640, 480));
         stage.show();
 
-
-
-        
+        //test code elias
+        Server server = new Server(3000);
+        Thread serverThread = new Thread(server::start);
+        serverThread.setDaemon(true);
+        serverThread.start();
+ 
         //test code menna
         Client client = new Client("0.0.0.0", 3000, "kenzi");
         client.send();
-
     }  
 }
