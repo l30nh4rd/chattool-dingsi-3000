@@ -15,5 +15,13 @@ public class App extends Application {
         stage.setTitle(TITLE);
         stage.setScene(new Scene(root, 640, 480));
         stage.show();
-    }
+
+
+
+        
+        //test code menna
+        Client client = new Client("0.0.0.0", 3000, "kenzi");
+        client.send();
+
+    }  
 }

@@ -3,22 +3,49 @@ package at.ac.hcw;
 import java.util.Scanner;
 import java.net.Socket;
 import java.io.IOException;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
 
 public class Client {
-    private String ip;
+    private String host;
     private int port;
+    private DataInputStream dataInputStream;
+    private DataOutputStream dataOutputStream;
     
-    Client(String ip, int port, String username) {
-        this.ip = ip;
+    Client(String host, int port, String username) {
+        this.host = host;
         this.port = port;
     }
-    public Socket connect() throws IOException {
-        return new Socket(ip, port); //baut TCP verbindung auf 
+
+    public void send() {
+        try (Socket socket = new Socket(this.host, this.port)) {
+            Scanner scanner = new Scanner(System.in);
+
+            this.dataInputStream = new DataInputStream(socket.getInputStream());
+            this.dataOutputStream = new DataOutputStream(socket.getOutputStream());
+
+            while (true) {
+                System.out.print("Eingabe: ");
+                String input = scanner.nextLine();
+                this.dataOutputStream.writeUTF(input);
+            }
+
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+            return;
+        }
+
+        //Platzhalter
+
+
     }
-    public void readMessage(){
+
+
+    /*public void readMessage(){
         
     }
     public void sendMessage(){
 
     }
+    */
 }
