@@ -28,6 +28,7 @@ public class Client {
                 System.out.print("Eingabe: ");
                 String input = scanner.next();
                 this.dataOutputStream.writeUTF(input);
+                this.dataInputStream.readUTF(); // wait for the server's confirmation before prompting again
             }
 
         } catch (Exception e) {

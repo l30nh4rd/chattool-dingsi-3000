@@ -30,9 +30,9 @@ public class Server {
         // Platzhalter
         try {
             while (true) {
-                this.dataInputStream.readUTF(); 
-                //String input = this.dataInputStream.readUTF();
-                //System.out.println(input);
+                String input = this.dataInputStream.readUTF();
+                System.out.println("Server received: " + input);
+                this.dataOutputStream.writeUTF("OK"); // confirmation, so the client prompts after the output
             }
         } catch (IOException e) {
             System.out.println("Error: " + e);
