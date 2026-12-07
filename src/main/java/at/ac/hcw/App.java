@@ -21,6 +21,17 @@ public class App extends Application {
         stage.setScene(new Scene(root, 640, 480));
         stage.show();
 
+        //test code elias
+        Server server = new Server(3000);
+        Thread serverThread = new Thread(server::start);
+        serverThread.setDaemon(true);
+        serverThread.start();
+ 
+        //test code menna
+        Client client = new Client("0.0.0.0", 3000, "kenzi");
+        Thread clientThread = new Thread(client::send);
+        clientThread.setDaemon(true);
+        clientThread.start();
 
 
 
@@ -29,6 +40,7 @@ public class App extends Application {
 
         // <Leo Test Code>
 
+        /*
         // Attachments for the message
         List<Attachment> attachments = new ArrayList<>();
         attachments.add(new Attachment(UUID.randomUUID(), "testfile.txt", 200));
@@ -45,6 +57,7 @@ public class App extends Application {
 
         Message restored = gson.fromJson(json, Message.class);
         System.out.println(restored.getText());
+        */
         // </ Leo Test Code>
 
     }

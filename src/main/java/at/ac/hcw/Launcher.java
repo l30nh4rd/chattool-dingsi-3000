@@ -2,6 +2,7 @@ package at.ac.hcw;
 
 import javafx.application.Application;
 
+
 public final class Launcher {
     private Launcher() {
     }
