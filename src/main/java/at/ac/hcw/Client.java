@@ -26,7 +26,7 @@ public class Client {
 
             while (true) {
                 System.out.print("Eingabe: ");
-                String input = scanner.nextLine();
+                String input = scanner.next();
                 this.dataOutputStream.writeUTF(input);
             }
 

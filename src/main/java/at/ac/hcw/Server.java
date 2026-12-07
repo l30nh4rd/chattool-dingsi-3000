@@ -30,8 +30,9 @@ public class Server {
         // Platzhalter
         try {
             while (true) {
-                String input = this.dataInputStream.readUTF();
-                System.out.println(input);
+                this.dataInputStream.readUTF(); 
+                //String input = this.dataInputStream.readUTF();
+                //System.out.println(input);
             }
         } catch (IOException e) {
             System.out.println("Error: " + e);
