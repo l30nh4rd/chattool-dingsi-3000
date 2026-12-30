@@ -1,4 +1,4 @@
-package at.ac.hcw.service;
+package at.ac.hcw;
 
 import java.util.Scanner;
 import java.net.Socket;

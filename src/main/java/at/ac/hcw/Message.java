@@ -1,4 +1,4 @@
-package at.ac.hcw.model;
+package at.ac.hcw;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,4 @@
-package at.ac.hcw.service;
+package at.ac.hcw;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
