@@ -9,34 +9,34 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.control.ScrollPane?>
 
-<HBox alignment="CENTER" prefWidth="1280" prefHeight="720" minWidth="948" minHeight="500" spacing="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="at.ac.hcw.MainController">
+<HBox alignment="CENTER" prefWidth="1280" prefHeight="720" minWidth="948" minHeight="500" spacing="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="at.ac.hcw.controller.MainController">
     <!-- Settings & Server section -->
     <VBox spacing="20">
         <VBox>
             <Label text="%settings"/>
             <Label text="%username"/>
-            <TextField promptText="%username"/>
+            <TextField fx:id="settingsUsernameField" promptText="%username"/>
             <Label text="%server"/>
-            <TextField promptText="%server"/>
+            <TextField fx:id="settingsServerField" promptText="%server"/>
             <Label text="%port"/>
-            <TextField promptText="%port"/>
-            <Button text="%connect"/>
+            <TextField fx:id="settingsPortField" promptText="%port"/>
+            <Button fx:id="settingsConnectButton" onAction="#settingsConnectButtonClicked" text="%connect"/>
         </VBox>
         <VBox>
             <HBox spacing="100">
                 <Label text="%server"/>
                 <HBox spacing="6">
-                    <Circle radius="6" fill="GRAY"/>
+                    <Circle fx:id="serverStatusIndicator" radius="6" fill="GRAY"/>
                     <Label text="Stopped"/>     <!-- Dynamic, thus no translation -->
                 </HBox>
             </HBox>
             <Label text="%address"/>
-            <TextField promptText="%addressPrompt"/>
+            <TextField fx:id="serverAddressField" promptText="%addressPrompt"/>
             <Label text="%port"/>
-            <TextField promptText="%portPrompt"/>
+            <TextField fx:id="serverPortField" promptText="%portPrompt"/>
             <HBox>
-                <Button text="%start"/>
-                <Button text="%stop"/>
+                <Button fx:id="serverStartButton" onAction="#serverStartButtonClicked" text="%start"/>
+                <Button fx:id="serverStopButton" onAction="#serverStopButtonClicked" text="%stop"/>
             </HBox>
         </VBox>
     </VBox>
@@ -50,9 +50,9 @@
             </ScrollPane>
         </VBox>
         <HBox>
-            <TextArea HBox.hgrow="ALWAYS" wrapText="true" promptText="%messagePlaceholder" prefRowCount="5"/>
-            <Button text="%attachment"/>
-            <Button text="%send"/>
+            <TextArea fx:id="chatInputArea" HBox.hgrow="ALWAYS" wrapText="true" promptText="%messagePlaceholder" prefRowCount="5"/>
+            <Button fx:id="chatAttachmentButton" onAction="#chatAttachmentButtonClicked" text="%attachment"/>
+            <Button fx:id="chatSendButton" onAction="#chatSendButtonClicked" text="%send"/>
         </HBox>
     </VBox>
 
