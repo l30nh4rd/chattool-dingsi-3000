@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.control.ScrollPane?>
+
+<HBox alignment="CENTER" prefWidth="1280" prefHeight="720" minWidth="948" minHeight="500" spacing="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="at.ac.hcw.MainController">
+    <!-- Settings & Server section -->
+    <VBox spacing="20">
+        <VBox>
+            <Label text="Einstellungen"/>
+            <Label text="Username"/>
+            <TextField promptText="Username"/>
+            <Label text="Server"/>
+            <TextField promptText="Server"/>
+            <Label text="Port"/>
+            <TextField promptText="Port"/>
+            <Button text="Verbinden"/>
+        </VBox>
+        <VBox>
+            <HBox spacing="100">
+                <Label text="Server"/>
+                <HBox spacing="6">
+                    <Circle radius="6" fill="GRAY"/>
+                    <Label text="Stopped"/>
+                </HBox>
+            </HBox>
+            <Label text="IP-Adresse"/>
+            <TextField promptText="localhost"/>
+            <Label text="Port"/>
+            <TextField promptText="5000"/>
+            <HBox>
+                <Button text="Starten"/>
+                <Button text="Stoppen"/>
+            </HBox>
+        </VBox>
+    </VBox>
+
+    <!-- Chat section -->
+    <VBox HBox.hgrow="ALWAYS">
+        <VBox VBox.vgrow="ALWAYS">
+            <Label text="Chat"/>
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                <Label text="Test"/>
+            </ScrollPane>
+        </VBox>
+        <HBox>
+            <TextArea HBox.hgrow="ALWAYS" wrapText="true" promptText="Type a message" prefRowCount="5"/>
+            <Button text="Attachment"/>
+            <Button text="Senden"/>
+        </HBox>
+    </VBox>
+
+    <!-- Participants section -->
+    <VBox>
+        <HBox>
+            <Label text="Teilnehmer"/>
+        </HBox>
+    </VBox>
+</HBox>
