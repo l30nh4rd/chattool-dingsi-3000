@@ -57,9 +57,10 @@
     </VBox>
 
     <!-- Participants section -->
-    <VBox>
+    <!-- Relevant in V2 -->
+    <!-- <VBox>
         <HBox>
             <Label text="Teilnehmer"/>
         </HBox>
-    </VBox>
+    </VBox> -->
 </HBox>
