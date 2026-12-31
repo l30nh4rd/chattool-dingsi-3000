@@ -23,7 +23,7 @@ public class App extends Application {
         serverThread.start();
  
         //test code menna
-        Client client = new Client("0.0.0.0", 3000, "kenzi");
-        client.send();
+        // Client client = new Client("0.0.0.0", 3000, "kenzi");
+        // client.send();
     }  
 }
