@@ -1,4 +1,4 @@
-package at.ac.hcw;
+package at.ac.hcw.service;
 
 import java.util.Scanner;
 import java.net.Socket;
@@ -26,8 +26,9 @@ public class Client {
 
             while (true) {
                 System.out.print("Eingabe: ");
-                String input = scanner.nextLine();
+                String input = scanner.next();
                 this.dataOutputStream.writeUTF(input);
+                this.dataInputStream.readUTF(); // wait for the server's confirmation before prompting again
             }
 
         } catch (Exception e) {
