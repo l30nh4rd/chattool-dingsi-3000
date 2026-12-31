@@ -1,42 +1,46 @@
 package at.ac.hcw;
 
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 import com.google.gson.*;
 import java.util.UUID;
+import java.io.IOError;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.ResourceBundle;
 
 public class App extends Application {
     public static final String TITLE = "chattoo-dingsi-3000";
 
     @Override
-    public void start(Stage stage) {
-        var root = new StackPane(new Label("Hello, JavaFX!"));
+    public void start(Stage stage) throws IOException {
+        ResourceBundle bundle = ResourceBundle.getBundle("at.ac.hcw.lang");
+        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("main-view.fxml"), bundle);
+        Scene scene = new Scene(fxmlLoader.load(), 1280, 720);
         stage.setTitle(TITLE);
-        stage.setScene(new Scene(root, 640, 480));
+        stage.setScene(scene);
         stage.show();
 
+
+        // --- Test Code ---
+
         //test code elias
-        Server server = new Server(3000);
-        Thread serverThread = new Thread(server::start);
-        serverThread.setDaemon(true);
-        serverThread.start();
+        // Server server = new Server(3000);
+        // Thread serverThread = new Thread(server::start);
+        // serverThread.setDaemon(true);
+        // serverThread.start();
  
         //test code menna
-        Client client = new Client("0.0.0.0", 3000, "kenzi");
-        Thread clientThread = new Thread(client::send);
-        clientThread.setDaemon(true);
-        clientThread.start();
-
-
-
-
-
+        // Client client = new Client("0.0.0.0", 3000, "kenzi");
+        // client.send();
+        
+        // Thread clientThread = new Thread(client::send);
+        // clientThread.setDaemon(true);
+        // clientThread.start();
 
         // <Leo Test Code>
 
