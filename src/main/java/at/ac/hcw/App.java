@@ -11,13 +11,15 @@ import java.io.IOError;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.ResourceBundle;
 
 public class App extends Application {
     public static final String TITLE = "chattoo-dingsi-3000";
 
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("main-view.fxml"));
+        ResourceBundle bundle = ResourceBundle.getBundle("at.ac.hcw.lang");
+        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("main-view.fxml"), bundle);
         Scene scene = new Scene(fxmlLoader.load(), 1280, 720);
         stage.setTitle(TITLE);
         stage.setScene(scene);
@@ -34,6 +36,8 @@ public class App extends Application {
  
         //test code menna
         // Client client = new Client("0.0.0.0", 3000, "kenzi");
+        // client.send();
+        
         // Thread clientThread = new Thread(client::send);
         // clientThread.setDaemon(true);
         // clientThread.start();
