@@ -1,42 +1,53 @@
 package at.ac.hcw.service;
+
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
- 
 
 public class Server {
     private final int port;
-    private DataInputStream dataInputStream;
-    private DataOutputStream dataOutputStream;
 
-    // Constructor
     public Server(int port) {
         this.port = port;
     }
 
     public void start() {
         try (ServerSocket serverSocket = new ServerSocket(port)) {
-            Socket socket = serverSocket.accept();
-            System.out.println("Listening on port: " + port);
-            this.dataInputStream = new DataInputStream(socket.getInputStream());
-            this.dataOutputStream = new DataOutputStream(socket.getOutputStream());
-        } catch (Exception e) {
-            System.out.println("Error at startup: " + e.getMessage());
-            return;
-        }
-        
-        // Platzhalter
-        try {
+            System.out.println("Server started on port: " + port);
             while (true) {
-                String input = this.dataInputStream.readUTF();
-                System.out.println("Server received: " + input);
-                this.dataOutputStream.writeUTF("OK"); // confirmation, so the client prompts after the output
+                ClientHandler client = new ClientHandler(serverSocket.accept()); // accept incoming client connection
+                new Thread(client).start();
             }
         } catch (IOException e) {
-            System.out.println("Error: " + e);
+            System.out.println("Server error: " + e.getMessage());
+        }
+    }
+
+    private class ClientHandler implements Runnable { // handle client connection in aseparate thread
+        private final Socket socket;
+        private DataInputStream dataInputStream;
+        private DataOutputStream dataOutputStream;
+
+        ClientHandler(Socket socket) throws IOException {
+            this.socket = socket;
+            this.dataInputStream = new DataInputStream(socket.getInputStream());
+            this.dataOutputStream = new DataOutputStream(socket.getOutputStream()); // input and output streams for the
+                                                                                    // client socket
         }
 
+        @Override
+        public void run() {
+            try (socket) {
+                while (true) {
+                    String input = dataInputStream.readUTF();
+                    System.out.println("Server received: " + input);
+                    dataOutputStream.writeUTF("OK");
+                }
+            } catch (IOException e) {
+                System.out.println("Client disconnected ");
+            }
+        }
     }
 }
