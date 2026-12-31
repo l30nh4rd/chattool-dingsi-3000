@@ -1,12 +1,13 @@
 package at.ac.hcw;
 
-import java.util.Scanner;
-import java.net.Socket;
-import java.io.IOException;
+
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
+import java.io.IOException;
+import java.net.Socket;
 
 public class Client {
+    private Socket socket;
     private String host;
     private int port;
     private DataInputStream dataInputStream;
@@ -16,37 +17,47 @@ public class Client {
         this.host = host;
         this.port = port;
     }
+    public void connect() throws IOException{
+        this.socket = new Socket(this.host, this.port);
 
-    public void send() {
-        try (Socket socket = new Socket(this.host, this.port)) {
-            Scanner scanner = new Scanner(System.in);
+        this.dataInputStream = new DataInputStream(this.socket.getInputStream());
+        this.dataOutputStream = new DataOutputStream(this.socket.getOutputStream());
 
-            this.dataInputStream = new DataInputStream(socket.getInputStream());
-            this.dataOutputStream = new DataOutputStream(socket.getOutputStream());
+    }
+    public void send(String message) {
+        try {
+            this.dataOutputStream.writeUTF(message);
+            this.dataOutputStream.flush(); // Puffer direkt leeren
+ 
+            String response = this.dataInputStream.readUTF();
+            System.out.println("Server: " + response);
 
-            while (true) {
-                System.out.print("Eingabe: ");
-                String input = scanner.next();
-                this.dataOutputStream.writeUTF(input);
-                this.dataInputStream.readUTF(); // wait for the server's confirmation before prompting again
-            }
-
-        } catch (Exception e) {
+        } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
-            return;
         }
 
         //Platzhalter
-
-
+    }
+    public void disconnect() {
+        try{
+            if(this.dataOutputStream != null) {
+            this.dataOutputStream.close();
+        }
+        if (this.dataInputStream != null) {
+            this.dataInputStream.close();
+        }
+        if (this.socket != null) {
+            this.socket.close();
+        }
+        }catch (IOException e){
+            System.out.println("Error closing connection: " + e.getMessage());
+        }
     }
 
 
     /*public void readMessage(){
-        
     }
     public void sendMessage(){
-
     }
     */
 }
