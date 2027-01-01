@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
 
-public class Server {
+public class Server implements Runnable {
     private final int port;
     private ServerSocket serverSocket;
 
@@ -14,27 +14,38 @@ public class Server {
         this.port = port;
     }
 
-    public void start() {
-        try (ServerSocket serverSocket = new ServerSocket(port)) {
+    public void start(){
+        Thread serverThread = new Thread(this);
+        serverThread.setDaemon(true);
+        serverThread.start();
+    }
+
+    @Override
+    public void run() {
+        try (ServerSocket socket = new ServerSocket(port)) {
+            serverSocket = socket;
             System.out.println("Server started on port: " + port);
             while (true) {
                 ClientHandler client = new ClientHandler(serverSocket.accept()); // accept incoming client connection
-                new Thread(client).start();
+                Thread clientThread = new Thread(client);
+                clientThread.setDaemon(true);
+                clientThread.start();
             }
         } catch (IOException e) {
             System.out.println("Server error: " + e.getMessage());
         }
     }
 
-    public void stop() {
-        try (ServerSocket socket = new ServerSocket(port)) {
-            if (serverSocket != null){
+        public void stop() {
+        try {
+            if (serverSocket != null) {
                 serverSocket.close();
             }
         } catch (IOException e) {
             System.out.println("Error stopping server: " + e.getMessage());
         }
     }
+    
 
     private class ClientHandler implements Runnable { // handle client connection in aseparate thread
         private final Socket socket;

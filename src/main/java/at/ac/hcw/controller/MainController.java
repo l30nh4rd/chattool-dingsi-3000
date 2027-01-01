@@ -18,6 +18,7 @@ public class MainController implements Initializable {
     private String username;
     private final Client client = new Client();
     private boolean clientConnected = false;
+    private Server server;
 
     // FXML Element definition
 
@@ -97,8 +98,11 @@ public class MainController implements Initializable {
             return;
         }
 
-        Server server = new Server(port);
-
+        if (server!= null){
+            System.out.println("Server already started");
+            return;
+        }
+        server = new Server(port);
         server.start();
 
 
@@ -106,7 +110,10 @@ public class MainController implements Initializable {
 
     @FXML
     void serverStopButtonClicked() {
-
+        if (server != null){
+            server.stop();
+            server = null;
+        }
     }
 
     @FXML
