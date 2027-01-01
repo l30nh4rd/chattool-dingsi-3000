@@ -1,5 +1,9 @@
 package at.ac.hcw.controller;
 
+import at.ac.hcw.service.Client;
+import at.ac.hcw.service.Server;
+
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
@@ -9,7 +13,12 @@ import javafx.scene.control.Button;
 import javafx.scene.shape.Circle;
 import javafx.scene.control.TextArea;
 
+
 public class MainController implements Initializable {
+    private String username;
+    private final Client client = new Client();
+    private boolean clientConnected = false;
+    private Server server;
 
     // FXML Element definition
 
@@ -41,30 +50,70 @@ public class MainController implements Initializable {
     private Button serverStopButton;
 
     @FXML
-    private Button chatAttachmentButton;
+    private TextArea chatInputArea;
 
     @FXML
     private Button chatSendButton;
 
     @FXML
-    private TextArea chatInputArea;
+    private Button chatAttachmentButton;
 
 
     // FXML Event Methods
 
     @FXML
     void settingsConnectButtonClicked() {
-        String username = settingsUsernameField.getText();
+        this.username = settingsUsernameField.getText();
+        String host = settingsServerField.getText();
+        int port;
+
+        try {
+            port = Integer.parseInt(settingsPortField.getText());
+        } catch (NumberFormatException e) {
+            System.out.println("Error: port must be a number");
+            return;
+        }
+
+        try {
+            this.client.connect(host, port);
+        } catch (IOException e) {
+            System.out.println("Error: Connection to server failed;");
+            return;
+        }
+
+        chatInputArea.setDisable(false);
+        chatSendButton.setDisable(false);
+        chatAttachmentButton.setDisable(false);
     }
 
     @FXML
     void serverStartButtonClicked() {
+        String host = serverAddressField.getText();
+        int port;
+
+        try {
+            port = Integer.parseInt(serverPortField.getText());
+        } catch (NumberFormatException e) {
+            System.out.println("Error: port must be a number");
+            return;
+        }
+
+        if (server!= null){
+            System.out.println("Server already started");
+            return;
+        }
+        server = new Server(port);
+        server.start();
+
 
     }
 
     @FXML
     void serverStopButtonClicked() {
-
+        if (server != null){
+            server.stop();
+            server = null;
+        }
     }
 
     @FXML
@@ -74,7 +123,7 @@ public class MainController implements Initializable {
 
     @FXML
     void chatSendButtonClicked() {
-
+        this.client.send(chatInputArea.getText());
     }
 
 
@@ -82,6 +131,8 @@ public class MainController implements Initializable {
 
     @FXML
     public void initialize(URL location, ResourceBundle resources) {
-        // Hint: initialize() will be called when the associated FXML has been completely loaded.
+        chatInputArea.setDisable(true);
+        chatSendButton.setDisable(true);
+        chatAttachmentButton.setDisable(true);
     }
 }

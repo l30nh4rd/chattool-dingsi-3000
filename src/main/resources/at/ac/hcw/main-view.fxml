@@ -22,7 +22,7 @@
             <TextField fx:id="settingsServerField" prefHeight="36.0" promptText="%server" />
             <Label text="%port" />
             <TextField fx:id="settingsPortField" prefHeight="36.0" promptText="%port" />
-            <Button fx:id="settingsConnectButton" maxWidth="1.7976931348623157E308" onAction="#settingsConnectButtonClicked" styleClass="btn-accent" text="%connect" />
+            <Button fx:id="settingsConnectButton" maxWidth="Infinity" onAction="#settingsConnectButtonClicked" styleClass="btn-accent" text="%connect" />
          <padding>
             <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
          </padding>
