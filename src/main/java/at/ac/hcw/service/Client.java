@@ -7,8 +7,6 @@ import java.net.Socket;
 
 public class Client {
     private Socket socket;
-    private String host;
-    private int port;
     private DataInputStream dataInputStream;
     private DataOutputStream dataOutputStream;
 
@@ -17,6 +15,20 @@ public class Client {
 
         this.dataInputStream = new DataInputStream(this.socket.getInputStream());
         this.dataOutputStream = new DataOutputStream(this.socket.getOutputStream());
+
+        Thread readerThread = new Thread(this::readMessages);
+        readerThread.setDaemon(true);
+        readerThread.start();
+    }
+
+    private void readMessages() {
+        try {
+            while (true) {
+                System.out.println("Server: " + this.dataInputStream.readUTF());
+            }
+        } catch (IOException e) {
+            System.out.println("Stopped reading");
+        }
     }
 
     public void send(String message) {
@@ -24,14 +36,9 @@ public class Client {
             this.dataOutputStream.writeUTF(message);
             this.dataOutputStream.flush(); // Puffer direkt leeren
 
-            String response = this.dataInputStream.readUTF();
-            System.out.println("Server: " + response);
-
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
-
-        //Platzhalter
     }
 
     public void disconnect() {
@@ -43,10 +50,4 @@ public class Client {
             }
         }
     }
-
-    /*public void readMessage(){
-    }
-    public void sendMessage(){
-    }
-     */
 }
