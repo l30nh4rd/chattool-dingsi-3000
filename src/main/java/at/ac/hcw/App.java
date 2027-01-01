@@ -12,13 +12,16 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
+import javafx.scene.text.Font;
 
 public class App extends Application {
-    public static final String TITLE = "chattoo-dingsi-3000";
+    public static final String TITLE = "Offline Chat-Tool";
 
     @Override
     public void start(Stage stage) throws IOException {
         ResourceBundle bundle = ResourceBundle.getBundle("at.ac.hcw.lang");
+        Font.loadFont(App.class.getResourceAsStream("DMSans-Regular.ttf"), 14);
+        Font.loadFont(App.class.getResourceAsStream("DMSans-Bold.ttf"), 14);
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("main-view.fxml"), bundle);
         Scene scene = new Scene(fxmlLoader.load(), 1280, 720);
         stage.setTitle(TITLE);

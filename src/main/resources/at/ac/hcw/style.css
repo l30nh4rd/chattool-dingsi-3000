@@ -1,0 +1,115 @@
+/* Design/Style Sheet Offline Chat-Tool */
+
+.app-root {
+    -app-bg: #0e1117;
+    /* Fensterhintergrund, Eingabefelder */
+    -app-card: #161b26;
+    /* Karten, Chat, Nachrichtenfeld */
+    -app-card-light: #1b2230;
+    /* sekundaerer Button */
+    -app-text: #e6e9ef;
+    /* normaler Text */
+    -app-muted: #6b7385;
+    /* Platzhaltertext */
+    -app-accent: #2dd4bf;
+    /* tuerkiser Akzent */
+    -app-start-bg: #12332f;
+    /* Start-Button Hintergrund */
+    -app-stop-bg: #3b1f24;
+    /* Stop-Button Hintergrund */
+    -app-stop-text: #f28b94;
+    /* Stop-Button Text */
+
+    -fx-background-color: -app-bg;
+    -fx-font-family: "DM Sans";
+}
+
+/* Texte */
+.label {
+    -fx-text-fill: -app-text;
+}
+
+.heading {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* Cards (Einstellungen, Server, Chat) */
+.card {
+    -fx-background-color: -app-card;
+    -fx-background-radius: 16;
+}
+
+/* Eingabefelder */
+.text-field {
+    -fx-control-inner-background: -app-bg;
+    -fx-text-fill: -app-text;
+    -fx-prompt-text-fill: -app-muted;
+    -fx-background-radius: 12;
+}
+
+/* Chat Eingabe Fenster */
+.text-area {
+    -fx-control-inner-background: -app-card;
+    -fx-text-fill: -app-text;
+    -fx-prompt-text-fill: -app-muted;
+    -fx-background-color: -app-card;
+    -fx-background-radius: 16;
+    -fx-background-insets: 0;
+}
+
+/* Innere Schichten des TextArea durchsichtig: Nur die aeussere
+   .text-area malt Farbe und Rundung, sonst scheinen an den Ecken
+   eckige Flaechen durch. */
+.text-area .scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.text-area .viewport {
+    -fx-background-color: transparent;
+}
+
+.text-area .content {
+    -fx-background-color: transparent;
+}
+
+/* Chatverlauf (ScrollPane) durchsichtig, damit die Kartenfarbe durchscheint */
+.chat-scroll {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+}
+
+/* Buttons */
+.btn-accent {
+    -fx-background-color: -app-accent;
+    -fx-text-fill: -app-bg;
+    -fx-background-radius: 12;
+    -fx-font-weight: bold;
+}
+
+.btn-start {
+    -fx-background-color: -app-start-bg;
+    -fx-text-fill: -app-accent;
+    -fx-background-radius: 12;
+}
+
+.btn-stop {
+    -fx-background-color: -app-stop-bg;
+    -fx-text-fill: -app-stop-text;
+    -fx-background-radius: 12;
+}
+
+.btn-secondary {
+    -fx-background-color: -app-card-light;
+    -fx-text-fill: -app-text;
+    -fx-background-radius: 12;
+}
+
+/* Senden-Button: wie btn-accent, aber als runde Pille */
+.btn-send {
+    -fx-background-color: -app-accent;
+    -fx-text-fill: -app-bg;
+    -fx-background-radius: 22;
+    -fx-padding: 0 24;
+    -fx-font-weight: bold;
+}
