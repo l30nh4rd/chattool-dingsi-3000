@@ -8,6 +8,7 @@ import java.net.Socket;
 
 public class Server {
     private final int port;
+    private ServerSocket serverSocket;
 
     public Server(int port) {
         this.port = port;
@@ -22,6 +23,16 @@ public class Server {
             }
         } catch (IOException e) {
             System.out.println("Server error: " + e.getMessage());
+        }
+    }
+
+    public void stop() {
+        try (ServerSocket socket = new ServerSocket(port)) {
+            if (serverSocket != null){
+                serverSocket.close();
+            }
+        } catch (IOException e) {
+            System.out.println("Error stopping server: " + e.getMessage());
         }
     }
 
