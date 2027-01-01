@@ -9,38 +9,39 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
+<?import java.net.URL?>
 
-<HBox alignment="CENTER" minHeight="500" minWidth="948" prefHeight="720" prefWidth="1280" spacing="20.0" style="-fx-background-color: #0e1117; -fx-font-family: &quot;DM Sans&quot;;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="at.ac.hcw.controller.MainController">
+<HBox alignment="CENTER" minHeight="500" minWidth="948" prefHeight="720" prefWidth="1280" spacing="20.0" styleClass="app-root" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="at.ac.hcw.controller.MainController">
     <!-- Settings & Server section -->
     <VBox prefWidth="300.0" spacing="16.0">
-        <VBox spacing="8.0" style="-fx-background-color: #161b26; -fx-background-radius: 16;">
-            <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="%settings" textFill="#e6e9ef" />
-            <Label text="%username" textFill="#e6e9ef" />
-            <TextField fx:id="settingsUsernameField" prefHeight="36.0" promptText="%username" style="-fx-control-inner-background: #0e1117; -fx-text-fill: #e6e9ef; -fx-prompt-text-fill: #6b7385; -fx-background-radius: 12;" />
-            <Label text="%server" textFill="#e6e9ef" />
-            <TextField fx:id="settingsServerField" prefHeight="36.0" promptText="%server" style="-fx-control-inner-background: #0e1117; -fx-text-fill: #e6e9ef; -fx-prompt-text-fill: #6b7385; -fx-background-radius: 12;" />
-            <Label text="%port" textFill="#e6e9ef" />
-            <TextField fx:id="settingsPortField" prefHeight="36.0" promptText="%port" style="-fx-control-inner-background: #0e1117; -fx-text-fill: #e6e9ef; -fx-prompt-text-fill: #6b7385; -fx-background-radius: 12;" />
-            <Button fx:id="settingsConnectButton" maxWidth="1.7976931348623157E308" onAction="#settingsConnectButtonClicked" style="-fx-background-color: #2dd4bf; -fx-text-fill: #0e1117; -fx-background-radius: 12; -fx-font-weight: bold;" text="%connect" />
+        <VBox spacing="8.0" styleClass="card">
+            <Label styleClass="heading" text="%settings" />
+            <Label text="%username" />
+            <TextField fx:id="settingsUsernameField" prefHeight="36.0" promptText="%username" />
+            <Label text="%server" />
+            <TextField fx:id="settingsServerField" prefHeight="36.0" promptText="%server" />
+            <Label text="%port" />
+            <TextField fx:id="settingsPortField" prefHeight="36.0" promptText="%port" />
+            <Button fx:id="settingsConnectButton" maxWidth="1.7976931348623157E308" onAction="#settingsConnectButtonClicked" styleClass="btn-accent" text="%connect" />
          <padding>
             <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
          </padding>
         </VBox>
-        <VBox spacing="8.0" style="-fx-background-color: #161b26; -fx-background-radius: 16;">
+        <VBox spacing="8.0" styleClass="card">
             <HBox spacing="100.0">
-                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="%server" textFill="#e6e9ef" />
+                <Label styleClass="heading" text="%server" />
                 <HBox spacing="6">
                     <Circle fx:id="serverStatusIndicator" fill="GRAY" radius="6" />
-                    <Label text="Stopped" textFill="#e6e9ef" />     <!-- Dynamic, thus no translation -->
+                    <Label text="Stopped" />     <!-- Dynamic, thus no translation -->
                 </HBox>
             </HBox>
-            <Label text="%address" textFill="#e6e9ef" />
-            <TextField fx:id="serverAddressField" prefHeight="36.0" promptText="%addressPrompt" style="-fx-control-inner-background: #0e1117; -fx-text-fill: #e6e9ef; -fx-prompt-text-fill: #6b7385; -fx-background-radius: 12;" />
-            <Label text="%port" textFill="#e6e9ef" />
-            <TextField fx:id="serverPortField" prefHeight="36.0" promptText="%portPrompt" style="-fx-control-inner-background: #0e1117; -fx-text-fill: #e6e9ef; -fx-prompt-text-fill: #6b7385; -fx-background-radius: 12;" />
+            <Label text="%address" />
+            <TextField fx:id="serverAddressField" prefHeight="36.0" promptText="%addressPrompt" />
+            <Label text="%port" />
+            <TextField fx:id="serverPortField" prefHeight="36.0" promptText="%portPrompt" />
             <HBox spacing="8.0">
-                <Button fx:id="serverStartButton" onAction="#serverStartButtonClicked" style="-fx-background-color: #12332f; -fx-text-fill: #2dd4bf; -fx-background-radius: 12;" text="%start" />
-                <Button fx:id="serverStopButton" onAction="#serverStopButtonClicked" style="-fx-background-color: #3b1f24; -fx-text-fill: #f28b94; -fx-background-radius: 12;" text="%stop" />
+                <Button fx:id="serverStartButton" onAction="#serverStartButtonClicked" styleClass="btn-start" text="%start" />
+                <Button fx:id="serverStopButton" onAction="#serverStopButtonClicked" styleClass="btn-stop" text="%stop" />
             </HBox>
          <padding>
             <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
@@ -50,19 +51,19 @@
 
     <!-- Chat section -->
     <VBox HBox.hgrow="ALWAYS">
-        <VBox spacing="12.0" style="-fx-background-color: #161b26; -fx-background-radius: 16;" VBox.vgrow="ALWAYS">
-            <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="%chat" textFill="#e6e9ef" />
-            <ScrollPane fitToWidth="true" style="-fx-background: transparent; -fx-background-color: transparent;" VBox.vgrow="ALWAYS">
-                <Label text="Test" textFill="#e6e9ef" />
+        <VBox spacing="12.0" styleClass="card" VBox.vgrow="ALWAYS">
+            <Label styleClass="heading" text="%chat" />
+            <ScrollPane fitToWidth="true" styleClass="chat-scroll" VBox.vgrow="ALWAYS">
+                <Label text="Test" />
             </ScrollPane>
          <padding>
             <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
          </padding>
         </VBox>
         <HBox spacing="8.0">
-            <TextArea fx:id="chatInputArea" prefRowCount="2" promptText="%messagePlaceholder" style="-fx-control-inner-background: #161b26; -fx-text-fill: #e6e9ef; -fx-prompt-text-fill: #6b7385; -fx-background-radius: 16; -fx-background-color: #161b26; -fx-background-insets: 0;" wrapText="true" HBox.hgrow="ALWAYS" />
-            <Button fx:id="chatAttachmentButton" onAction="#chatAttachmentButtonClicked" style="-fx-background-color: #1b2230; -fx-text-fill: #e6e9ef; -fx-background-radius: 12;" text="%attachment" />
-            <Button fx:id="chatSendButton" onAction="#chatSendButtonClicked" prefHeight="44.0" style="-fx-background-color: #2dd4bf; -fx-text-fill: #0e1117; -fx-background-radius: 22; -fx-padding: 0 24; -fx-font-weight: bold;" text="%send" />
+            <TextArea fx:id="chatInputArea" prefRowCount="2" promptText="%messagePlaceholder" wrapText="true" HBox.hgrow="ALWAYS" />
+            <Button fx:id="chatAttachmentButton" onAction="#chatAttachmentButtonClicked" styleClass="btn-secondary" text="%attachment" />
+            <Button fx:id="chatSendButton" onAction="#chatSendButtonClicked" prefHeight="44.0" styleClass="btn-send" text="%send" />
          <padding>
             <Insets top="16.0" />
          </padding>
@@ -71,6 +72,9 @@
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
+   <stylesheets>
+      <URL value="@style.css" />
+   </stylesheets>
 
     <!-- Participants section -->
     <!-- Relevant in V2 -->
