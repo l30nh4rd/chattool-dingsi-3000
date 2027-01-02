@@ -9,12 +9,14 @@ import java.net.Socket;
 public class Server implements Runnable {
     private final int port;
     private ServerSocket serverSocket;
+    private volatile boolean stopRequested;
 
     public Server(int port) {
         this.port = port;
     }
 
-    public void start(){
+    public void start() throws IOException {
+        serverSocket = new ServerSocket(port);
         Thread serverThread = new Thread(this);
         serverThread.setDaemon(true);
         serverThread.start();
@@ -22,21 +24,25 @@ public class Server implements Runnable {
 
     @Override
     public void run() {
-        try (ServerSocket socket = new ServerSocket(port)) {
-            serverSocket = socket;
+        try (ServerSocket socket = serverSocket) {
             System.out.println("Server started on port: " + port);
             while (true) {
-                ClientHandler client = new ClientHandler(serverSocket.accept()); // accept incoming client connection
+                ClientHandler client = new ClientHandler(socket.accept()); // accept incoming client connection
                 Thread clientThread = new Thread(client);
                 clientThread.setDaemon(true);
                 clientThread.start();
             }
         } catch (IOException e) {
-            System.out.println("Server error: " + e.getMessage());
+            if (stopRequested) {
+                System.out.println("Server stopped");
+            } else {
+                System.out.println("Server error: " + e.getMessage());
+            }
         }
     }
 
-        public void stop() {
+    public void stop() {
+        stopRequested = true;
         try {
             if (serverSocket != null) {
                 serverSocket.close();
@@ -45,7 +51,10 @@ public class Server implements Runnable {
             System.out.println("Error stopping server: " + e.getMessage());
         }
     }
-    
+
+    public boolean isRunning() {
+        return serverSocket != null && !serverSocket.isClosed();
+    }
 
     private class ClientHandler implements Runnable { // handle client connection in aseparate thread
         private final Socket socket;
