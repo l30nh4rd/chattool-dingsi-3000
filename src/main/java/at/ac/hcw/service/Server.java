@@ -9,12 +9,13 @@ import java.net.Socket;
 public class Server implements Runnable {
     private final int port;
     private ServerSocket serverSocket;
+    private volatile boolean stopRequested;
 
     public Server(int port) {
         this.port = port;
     }
 
-    public void start() throws IOException{
+    public void start() throws IOException {
         serverSocket = new ServerSocket(port);
         Thread serverThread = new Thread(this);
         serverThread.setDaemon(true);
@@ -32,11 +33,16 @@ public class Server implements Runnable {
                 clientThread.start();
             }
         } catch (IOException e) {
-            System.out.println("Server error: " + e.getMessage());
+            if (stopRequested) {
+                System.out.println("Server stopped");
+            } else {
+                System.out.println("Server error: " + e.getMessage());
+            }
         }
     }
 
-        public void stop() {
+    public void stop() {
+        stopRequested = true;
         try {
             if (serverSocket != null) {
                 serverSocket.close();
@@ -45,7 +51,7 @@ public class Server implements Runnable {
             System.out.println("Error stopping server: " + e.getMessage());
         }
     }
-    
+
     public boolean isRunning() {
         return serverSocket != null && !serverSocket.isClosed();
     }
