@@ -13,7 +13,6 @@ import javafx.scene.control.Button;
 import javafx.scene.shape.Circle;
 import javafx.scene.control.TextArea;
 
-
 public class MainController implements Initializable {
     private String username;
     private final Client client = new Client();
@@ -58,7 +57,6 @@ public class MainController implements Initializable {
     @FXML
     private Button chatAttachmentButton;
 
-
     // FXML Event Methods
 
     @FXML
@@ -88,6 +86,8 @@ public class MainController implements Initializable {
 
     @FXML
     void serverStartButtonClicked() {
+        // read host and port from the GUI
+
         String host = serverAddressField.getText();
         int port;
 
@@ -98,21 +98,21 @@ public class MainController implements Initializable {
             return;
         }
 
-        if (server!= null){
+        if (this.server != null) {
             System.out.println("Server already started");
             return;
         }
-        server = new Server(port);
-        server.start();
 
+        this.server = new Server(port);
+        this.server.start();
 
     }
 
     @FXML
     void serverStopButtonClicked() {
-        if (server != null){
-            server.stop();
-            server = null;
+        if (this.server != null) {
+            this.server.stop();
+            this.server = null;
         }
     }
 
@@ -125,7 +125,6 @@ public class MainController implements Initializable {
     void chatSendButtonClicked() {
         this.client.send(chatInputArea.getText());
     }
-
 
     // Initialization
 

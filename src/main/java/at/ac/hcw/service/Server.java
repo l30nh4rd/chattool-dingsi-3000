@@ -14,7 +14,7 @@ public class Server implements Runnable {
         this.port = port;
     }
 
-    public void start(){
+    public void start() {
         Thread serverThread = new Thread(this);
         serverThread.setDaemon(true);
         serverThread.start();
@@ -36,7 +36,7 @@ public class Server implements Runnable {
         }
     }
 
-        public void stop() {
+    public void stop() {
         try {
             if (serverSocket != null) {
                 serverSocket.close();
@@ -45,7 +45,6 @@ public class Server implements Runnable {
             System.out.println("Error stopping server: " + e.getMessage());
         }
     }
-    
 
     private class ClientHandler implements Runnable { // handle client connection in aseparate thread
         private final Socket socket;
