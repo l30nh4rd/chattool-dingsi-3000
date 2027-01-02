@@ -98,14 +98,16 @@ public class MainController implements Initializable {
             return;
         }
 
-        if (this.server != null) {
-            System.out.println("Server already started");
+        if (server != null && server.isRunning()){
+            System.out.println("Server already running");
             return;
         }
-
-        this.server = new Server(port);
-        this.server.start();
-
+        server = new Server(port);
+        try {
+            server.start();
+        } catch (IOException e) {
+            System.out.println("Error starting server: " + e.getMessage());
+        }
     }
 
     @FXML
